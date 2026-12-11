@@ -1,3 +1,10 @@
+Changes in Version 1.4.1.9000 (development version)
+========================================================
+* Add support for the `Software` bibtype (#97): entries are now formatted
+instead of printing "bibtype Software not implemented". Required fields are
+`title` and `year`/`date`; `author`, `version`, `organization`, `url` and
+`doi` are printed when present.
+
 Changes in Version 1.4.1 (2024-09-23)
 ========================================================
 * Fix for `toBibLaTeX` and `toBibTeX` non-ASCII name list fields. Add escape

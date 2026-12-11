@@ -567,6 +567,20 @@ MakeBibLaTeX <- function(docstyle = "text", authortitle = FALSE) {
                  ))
   }
 
+  formatSoftware <- function(paper){
+      collapse(c(fmtPrefix(paper), fmtBAuthor(paper),
+                 fmtBTitle(paper$title, paper$subtitle),
+                 fmtAddOn(paper$titleaddon), fmtLanguage(paper$language),
+                 fmtEditor(paper, !length(paper$author)),
+                 addPeriod(fmtType(paper$type)), fmtVersion(paper$version),
+                 fmtNote(paper$note), fmtOrganization(paper$organization),
+                 fmtOrganization(paper$institution),
+                 addPeriod(fmtDate(attr(paper, 'dateobj'))),
+                 fmtDOI(paper$doi), fmtEprint(paper), fmtURL(paper),
+                 fmtAddendum(paper$addendum), fmtPubstate(paper$pubstate)
+                 ))
+  }
+
   formatPatent <- function(paper){
       collapse(c(fmtPrefix(paper), fmtBAuthor(paper),
                  fmtIBTitle(paper$title, paper$subtitle, FALSE),

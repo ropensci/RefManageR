@@ -49,6 +49,10 @@ BibLaTeX_entry_field_db$Misc <- character(0)
 BibLaTeX_entry_field_db$Online <- c('author|editor', 'title', 'year|date',
                                     'url|eprinttype')
 
+# software (biblatex-software); author is not required here so that
+# entries citing a package by title alone remain valid
+BibLaTeX_entry_field_db$Software <- c('title', 'year|date')
+
 # patent
 BibLaTeX_entry_field_db$Patent <- c('author', 'title', 'number', 'year|date')
 
@@ -132,7 +136,6 @@ BibLaTeX_entry_field_db$Movie <- character(0)
 BibLaTeX_entry_field_db$Music <- character(0)
 BibLaTeX_entry_field_db$Performance <- character(0)
 BibLaTeX_entry_field_db$Review <- character(0)
-BibLaTeX_entry_field_db$Software <- character(0)
 BibLaTeX_entry_field_db$Standard <- character(0)
 BibLaTeX_entry_field_db$Video <- character(0)
 
