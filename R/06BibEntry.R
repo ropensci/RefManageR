@@ -70,6 +70,7 @@
 #'    \item \emph{inreference} - An article in a work of reference.  Alias for \emph{incollection} in most styles.
 #'    \item \emph{report} - A technical report, research report, or white paper published by a university or some
 #'    other institution.  Required fields: author, title, type, institution, year/date.
+#'    \item \emph{software} - Computer software. Required fields: title, year/date.
 #'    \item \emph{set} - An entry set. This entry type is special, see BibLaTeX manual.
 #'    \item \emph{thesis} - A thesis written for an educational institution to satisfy the requirements for a degree.
 #'    Use the type field to specify the type of thesis.  Required fields: author, title, type, institution,

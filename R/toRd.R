@@ -74,6 +74,7 @@ toRd.BibEntry <- function(obj, ...) {
                  MVReference = formatBook(paper, collection = TRUE),
                  InReference = formatInCollection(paper),
                  Report = formatReport(paper),
+                 Software = formatSoftware(paper),
                  Thesis = formatThesis(paper),
                  Unpublished = formatUnpublished(paper),
                  Set = paste0('Set: ', attr(paper, 'key')),

@@ -535,6 +535,20 @@ MakeAuthorYear <- function(docstyle = "text"){
                    ))
     }
 
+    formatSoftware <- function(paper){
+        collapse(c(fmtBAuthor(paper), fmtDate(attr(paper, 'dateobj'),
+                                              paper$.index),
+                   fmtBTitle(paper$title, paper$subtitle),
+                   fmtAddOn(paper$titleaddon), fmtLanguage(paper$language),
+                   fmtEditor(paper, !length(paper$author)),
+                   fmtType(paper$type), fmtVersion(paper$version),
+                   fmtNote(paper$note), fmtOrganization(paper$organization),
+                   fmtOrganization(paper$institution),
+                   fmtDOI(paper$doi), fmtEprint(paper), fmtURL(paper),
+                   fmtAddendum(paper$addendum), fmtPubstate(paper$pubstate)
+                   ))
+    }
+
     formatPatent <- function(paper){
         collapse(c(fmtBAuthor(paper), fmtDate(attr(paper, 'dateobj'),
                                               paper$.index),

@@ -25,3 +25,22 @@ test_that("BibEntry still works if latexToUtf8 hangs", {
   expect_output(print(bib))
   expect_equal(length(bib$author$family), 2L)
 })
+
+test_that("Software bibtype is formatted (#97)", {
+  item <- list(bibtype = "Software",
+               title = "RefManageR", year = "2017",
+               url = "https://github.com/ropensci/RefManageR",
+               key = "McLean2017")
+  bib <- as.BibEntry(item)
+  out <- capture.output(print(bib))
+  expect_false(any(grepl("not implemented", out, fixed = TRUE)))
+  expect_true(any(grepl("RefManageR", out, fixed = TRUE)))
+
+  bib <- BibEntry(bibtype = "Software", key = "pkg2020",
+                  author = "Doe, Jane", title = "A Package",
+                  version = "1.2.3", year = "2020",
+                  url = "https://example.org/pkg")
+  out <- capture.output(print(bib))
+  expect_false(any(grepl("not implemented", out, fixed = TRUE)))
+  expect_true(any(grepl("Version 1.2.3", out, fixed = TRUE)))
+})
