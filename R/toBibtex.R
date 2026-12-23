@@ -31,12 +31,9 @@ ConvertToBibtex <- function(object,
     object <- unclass(object)[[1L]]
     bibtype <- tolower(attr(object, "bibtype"))
     obj.names <- names(object)
-    if (encoded.names.to.latex) {
-      if ("author" %in% obj.names)
-        object$author <- EncodedNameListToLaTeX(object$author)
-      if ("editor" %in% obj.names)
-        object$editor <- EncodedNameListToLaTeX(object$editor)
-    }
+    object <- FormatNameFields(object, encoded.names.to.latex,
+                               intersect(.BibEntryNameList,
+                                         c(.Bibtex_fields, extra.fields)))
     # see 2.3 Usage Notes p. 28
     if (bibtype == "article" && 'journaltitle' %in% obj.names  &&
         is.null(object$journal))

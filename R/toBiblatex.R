@@ -69,11 +69,7 @@ toBiblatex <- function(object, encoded.names.to.latex = TRUE, ...){
       object <- unclass(object)[[1L]]
       rval <- paste0("@", attr(object, "bibtype"), "{", attr(object,
           "key"), ",")
-      if (encoded.names.to.latex) {
-        nl.ind <- which(names(object) %in% .BibEntryNameList)
-        for (i in nl.ind)
-          object[i] <- EncodedNameListToLaTeX(object[[i]])
-      }
+      object <- FormatNameFields(object, encoded.names.to.latex)
       rval <- c(rval, vapply(names(object), function(n) paste0("  ",
           n, " = {", object[[n]], "},"), ""), "}", "")
       return(rval)
@@ -88,6 +84,22 @@ toBiblatex <- function(object, encoded.names.to.latex = TRUE, ...){
     rval
 }
 
+#' Format name list fields with optional LaTeX escaping
+#' @noRd
+FormatNameFields <- function(object, encoded.names.to.latex = TRUE,
+                             fields = .BibEntryNameList)
+{
+  nl.ind <- which(names(object) %in% fields)
+  for (i in nl.ind) {
+    object[i] <- if (encoded.names.to.latex) {
+      EncodedNameListToLaTeX(object[[i]])
+    } else {
+      format_author(object[[i]])
+    }
+  }
+  object
+}
+
 #' Wrapper for dplr::latexify that returns original
 #' text if translation to LaTeX fails
 #' @noRd
@@ -95,7 +107,7 @@ toBiblatex <- function(object, encoded.names.to.latex = TRUE, ...){
 EncodedNameListToLaTeX <- function(name.list, encoding = "UTF-8")
 {
   formatted.text <- format_author(name.list)
-  out <- latexify(formatted.text, encoding, doublebackslash = FALSE)
+  out <- latexify(formatted.text, doublebackslash = FALSE, dashdash = FALSE)
   if (grepl("^[{]?[?]", out))
     return(formatted.text)
   return(out)

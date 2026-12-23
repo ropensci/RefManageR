@@ -32,7 +32,8 @@ are done; if \code{FALSE} entries will be converted as described in
 
 \item{verbose}{as in \code{write.bib} in package \code{bibtex}}
 
-\item{...}{additional arguments passed to \code{\link{writeLines}}}
+\item{...}{additional arguments passed to \code{\link{toBiblatex}} or
+\code{\link{toBibtex.BibEntry}}, such as \code{encoded.names.to.latex}}
 }
 \value{
 \code{bib} - invisibly
