@@ -87,4 +87,58 @@ test_that("toBiblatex doesn't escape braces in name fields (#109)",
   out <- toBibtex(bib)
   out.author = out[3]
   expect_true(grepl("{{N", out.author, fixed = TRUE))
+  out <- toBiblatex(bib, encoded.names.to.latex = FALSE)
+  expect_true(grepl("{{N", out[3], fixed = TRUE))
+  out <- toBibtex(bib, encoded.names.to.latex = FALSE)
+  expect_true(grepl("{{N", out[3], fixed = TRUE))
+})
+
+test_that("multi-author non-ASCII names work with encoded.names.to.latex = FALSE (#89)",
+{
+  item <- list(bibtype = "Misc",
+               author = "No\u00ebl {auf dem H\u00f6vel} and \u838a\u5468",
+               editor = "Caf\u00e9 Cr\u00e8me and Smith, Jo\u00e9",
+               translator = "M\u00fcller, Hans and {de la Soul}, John",
+               year = 2021,
+               title = "In die R\u00f6hre (\u7121)",
+               key = "aufdemhovel2021wu")
+  my_bib <- as.BibEntry(item)
+
+  out_bl <- toBiblatex(my_bib, encoded.names.to.latex = FALSE)
+  expect_true(any(grepl(
+    "author = {No\u00ebl {auf dem H\u00f6vel} and {\u838a\u5468}},",
+    out_bl, fixed = TRUE)))
+  expect_true(any(grepl(
+    "editor = {Caf\u00e9 Cr\u00e8me and Jo\u00e9 Smith},",
+    out_bl, fixed = TRUE)))
+  expect_true(any(grepl(
+    "translator = {Hans M\u00fcller and John {de la Soul}},",
+    out_bl, fixed = TRUE)))
+  expect_true(any(grepl(
+    "title = {In die R\u00f6hre (\u7121)},",
+    out_bl, fixed = TRUE)))
+
+  out_bt <- toBibtex(my_bib, extra.fields = "translator",
+                     encoded.names.to.latex = FALSE)
+  expect_true(any(grepl(
+    "author = {No\u00ebl {auf dem H\u00f6vel} and {\u838a\u5468}},",
+    out_bt, fixed = TRUE)))
+  expect_true(any(grepl(
+    "editor = {Caf\u00e9 Cr\u00e8me and Jo\u00e9 Smith},",
+    out_bt, fixed = TRUE)))
+  expect_true(any(grepl(
+    "translator = {Hans M\u00fcller and John {de la Soul}},",
+    out_bt, fixed = TRUE)))
+
+  tfile <- tempfile(fileext = ".bib")
+  on.exit(unlink(tfile), add = TRUE)
+  WriteBib(my_bib, file = tfile, verbose = FALSE,
+           encoded.names.to.latex = FALSE)
+  written <- readLines(tfile, encoding = "UTF-8")
+  expect_equal(written, unname(unclass(out_bl)))
+
+  WriteBib(my_bib, file = tfile, biblatex = FALSE, verbose = FALSE,
+           extra.fields = "translator", encoded.names.to.latex = FALSE)
+  written_bt <- readLines(tfile, encoding = "UTF-8")
+  expect_equal(written_bt, unname(unclass(out_bt)))
 })

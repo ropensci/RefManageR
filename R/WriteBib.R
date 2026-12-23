@@ -12,7 +12,8 @@
 #' \code{\link{toBibtex.BibEntry}}.
 #' @param append as in \code{write.bib} in package \code{bibtex}
 #' @param verbose as in \code{write.bib} in package \code{bibtex}
-#' @param ... additional arguments passed to \code{\link{writeLines}}
+#' @param ... additional arguments passed to \code{\link{toBiblatex}} or
+#' \code{\link{toBibtex.BibEntry}}, such as \code{encoded.names.to.latex}
 #' @return \code{bib} - invisibly
 #' @seealso \code{write.bib} in package \code{bibtex}, \code{\link{ReadBib}},
 #' \code{\link{toBibtex.BibEntry}}, \code{\link{toBiblatex}},
@@ -59,7 +60,7 @@ WriteBib <- function (bib, file = "references.bib", biblatex = TRUE,
       file <- paste(file, ".bib", sep = "")
     fh <- file(file, open = if (append)
       "a+"
-               else "w+")
+               else "w+", encoding = "UTF-8")
     on.exit(if (isOpen(fh)) close(fh))
   }
   if (verbose)
